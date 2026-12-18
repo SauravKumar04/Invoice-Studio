@@ -1,0 +1,5 @@
+export const round = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+export function totals(items = []) { const rows=items.map(i=>{ const base=round(i.quantity*i.rate); const tax=round(base*i.taxRate/100); return {...i, amount:base, taxAmount:tax, total:round(base+tax)}; }); return {items:rows, subtotal:round(rows.reduce((a,i)=>a+i.amount,0)), taxTotal:round(rows.reduce((a,i)=>a+i.taxAmount,0)), total:round(rows.reduce((a,i)=>a+i.total,0))}; }
+const ones=['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN']; const tens=['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];
+const two=n=>n<20?ones[n]:`${tens[Math.floor(n/10)]}${n%10?' '+ones[n%10]:''}`;
+export function indianWords(value){ let n=Math.floor(Number(value)||0), out=[]; for(const [d,label] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[100,'HUNDRED']]){const x=Math.floor(n/d); if(x){out.push(two(x),label);n%=d;}} if(n) out.push(two(n)); return `RUPEES ${out.join(' ')||'ZERO'} ONLY`; }

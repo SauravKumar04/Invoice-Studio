@@ -1,0 +1,2 @@
+import jwt from 'jsonwebtoken'; import User from '../models/User.js';
+export async function protect(req,res,next){try{const token=req.cookies.token; if(!token) return res.status(401).json({message:'Please sign in.'}); const {id}=jwt.verify(token,process.env.JWT_SECRET); req.user=await User.findById(id).select('-password'); if(!req.user) throw Error(); next();}catch{res.status(401).json({message:'Your session has expired.'});}}
