@@ -4,7 +4,7 @@ Professional GST invoices built with React, Express, MongoDB and secure cookie a
 
 ## Run locally
 
-1. Copy `.env.example` to `server/.env` and supply MongoDB Atlas and JWT values.
+1. Copy `.env.example` to `server/.env` and supply MongoDB Atlas and JWT values. Copy `client/.env.example` to `client/.env` if the API is not running at the default local address.
 2. `npm install`
 3. `npm run dev`
 4. Open `http://localhost:5173`.

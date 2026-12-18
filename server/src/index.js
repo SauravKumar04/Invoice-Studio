@@ -28,4 +28,4 @@ app.use(notFound);
 app.use(error);
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => app.listen(process.env.APP_PORT || process.env.PORT || 5000));
+  .then(() => app.listen(process.env.APP_PORT || process.env.PORT || 5000, "0.0.0.0"));
